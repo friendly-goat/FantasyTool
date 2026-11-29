@@ -7,7 +7,7 @@
 // finds better or more ideas than the finder.
 //
 //   npx tsx scripts/audit-trades.ts [--teams 3] [--goal best|C|send|get|injured] [--shortlist 400]
-//   npx tsx scripts/audit-trades.ts --snapshot league.json --stats stats.json --team "Bazooka"
+//   npx tsx scripts/audit-trades.ts --snapshot .cache/live/league.json --stats .cache/live/stats.json --team "Bazooka"
 //
 // A development tool: slow on purpose (minutes), never part of the app.
 
@@ -62,8 +62,8 @@ const SHORTLIST = Number(arg("shortlist", "400"));
 const SAVE = arg("save", "");
 const LOAD = arg("load", "");
 
-// A real league instead of the sample: the JSON the app itself loads (signed in, open
-// /api/league/<id> and /api/league/<id>/stats and save each page).
+// A real league instead of the sample: the JSON the app itself loads (npm run fetch:league
+// saves it to .cache/live/).
 const SNAPSHOT = arg("snapshot", "");
 const STATS = arg("stats", "");
 const TEAM = arg("team", "");

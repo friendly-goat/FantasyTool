@@ -377,8 +377,8 @@ measured too, up to 24 per idea shown. A dev script,
 `npx tsx scripts/audit-trades.ts`, checks the finder against a brute-force
 search of every trade of up to two players a side (`--save` and `--load`
 keep the slow reference between runs). It runs on the sample league or on a
-real one: signed in, save `/api/league/<id>` and `/api/league/<id>/stats` as
-JSON and pass them with `--snapshot league.json --stats stats.json --team
+real one: `npm run fetch:league -- --league <id>` saves the JSON, then pass
+`--snapshot .cache/live/league.json --stats .cache/live/stats.json --team
 "<name>"`. On the real league (Nov 2026) the finder got about 83% of the
 brute-force value over four teams (from 66% before the last tuning), in
 about 13 seconds a search.
@@ -1107,6 +1107,8 @@ Two ways to keep it awake:
 | `npm run check:stats -- <league_id> --schedule` | Prints this week's NBA schedule from the stats source |
 | `npm run check:stats -- <league_id> --injuries` | Prints the injury report and how the app reads each return date (add `--player "Name"` for one player's full note) |
 | `npm run db:import` | Copies `.cache/` into the database at `DATABASE_URL` |
+| `npm run fetch:league -- --league <league_id>` | Signs in to the hosted app (asks for the password, hidden) and saves the league, stats and schedule as JSON in `.cache/live/`, for the scripts below |
+| `npm run trades:2for1 -- --team "<name>" --focus "A,B"` | Every trade where you send two players for one, measured as the trade finder does, with the players named in `--focus` marked; also each plain drop to compare (needs `fetch:league` first) |
 | `npm run check:logos` | Downloads every team logo and writes a preview page |
 | `npm run build` | Builds the React app (with its service worker) into `dist/` and the server into `dist-server/` |
 | `npm run serve` | Builds both and serves everything from :8787, as on Heroku |

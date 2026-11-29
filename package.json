@@ -16,6 +16,8 @@
     "check:stats": "tsx scripts/check-stats.ts",
     "check:logos": "tsx scripts/check-logos.ts",
     "db:import": "tsx scripts/import-cache.ts",
+    "fetch:league": "tsx scripts/fetch-league.ts",
+    "trades:2for1": "tsx scripts/two-for-one.ts",
     "typecheck": "tsc --noEmit -p tsconfig.json",
     "test": "vitest run",
     "build:server": "esbuild server/index.ts --bundle --platform=node --format=esm --packages=external --target=node22 --outfile=dist-server/index.js --log-level=warning"
